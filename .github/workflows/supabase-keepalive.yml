@@ -1,0 +1,27 @@
+# يُبقي مشروع Supabase المجاني نشطاً حتى لا يتوقف بعد 7 أيام بلا نشاط.
+# طلب قراءة خفيف بالمفتاح العام كل 3 أيام، لا يكتب شيئاً.
+name: Supabase keep-alive
+
+on:
+  schedule:
+    - cron: "17 6 */3 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read-only request to Supabase
+        env:
+          SB_URL: https://igvjhyskbejhqpdcawic.supabase.co
+          SB_KEY: sb_publishable_scmaRFsCydWPc8Ysp3Zhiw_lL5hBBz9
+        run: |
+          code=$(curl -s -o /tmp/out.txt -w '%{http_code}' \
+            "$SB_URL/rest/v1/profiles?select=id&limit=1" \
+            -H "apikey: $SB_KEY" -H "Authorization: Bearer $SB_KEY")
+          echo "HTTP $code"; head -c 300 /tmp/out.txt; echo
+          # الرفض بالصلاحيات (401) يعني أن قاعدة البيانات ردّت، وهذا يكفي نشاطاً.
+          test "$code" -lt 500 && test "$code" -gt 0
