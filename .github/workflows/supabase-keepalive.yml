@@ -23,4 +23,5 @@ jobs:
             "$SB_URL/rest/v1/profiles?select=id&limit=1" \
             -H "apikey: $SB_KEY" -H "Authorization: Bearer $SB_KEY")
           echo "HTTP $code"; head -c 300 /tmp/out.txt; echo
-          test "$code" -lt 400
+          # الرفض بالصلاحيات (401) يعني أن قاعدة البيانات ردّت، وهذا يكفي نشاطاً.
+          test "$code" -lt 500 && test "$code" -gt 0
