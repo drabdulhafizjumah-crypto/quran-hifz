@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اقرأ وارتقِ: انتقلنا إلى رابط جديد</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://iqra-wartaqi.github.io/quran-hifz/">
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f4f8f1;font-family:"Segoe UI",Tahoma,sans-serif;color:#24402c}
+.c{background:#fff;max-width:440px;margin:20px;padding:32px 26px;border-radius:20px;box-shadow:0 6px 24px rgba(0,0,0,.08);text-align:center;line-height:1.8}
+h1{font-size:1.5em;margin:.2em 0 .4em;color:#2e7d4f}
+.u{direction:ltr;display:block;background:#eef5ea;border-radius:10px;padding:8px;margin:14px 0;font-size:.95em;word-break:break-all}
+a.b{display:inline-block;background:#2e7d4f;color:#fff;text-decoration:none;padding:12px 30px;border-radius:12px;font-size:1.15em;font-weight:bold}
+small{display:block;margin-top:14px;color:#6b7d70}
+</style></head><body>
+<div class="c">
+<div style="font-size:3em">🌱</div>
+<h1>انتقل موقع «اقرأ وارتقِ» إلى رابط جديد</h1>
+<p>احفظ الرابط الجديد في المفضّلة:</p>
+<span class="u">iqra-wartaqi.github.io/quran-hifz</span>
+<a class="b" id="go" href="https://iqra-wartaqi.github.io/quran-hifz/">انتقل إلى الموقع</a>
+<small>أسماؤك وتقدّمك المحفوظ على هذا الجهاز ينتقلان معك تلقائياً.<br>ومن له حساب بالبريد يدخل بالبريد نفسه.</small>
+</div>
+<script>
+(()=>{const base='https://iqra-wartaqi.github.io/quran-hifz/';
+const p=location.pathname.replace(/^\/quran-hifz\/?/,'');
+const page=/^[\w-]+\.html$/.test(p)?p:'';
+let url=base+(page==='index.html'?'':page)+location.search;
+try{const d={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);
+ if(/^(hifz-|qa-|theme$|fs$|age$|rec-ui$)/.test(k)&&!/^qa-(session|act)$/.test(k))d[k]=localStorage.getItem(k)}
+ if(Object.keys(d).length){const u=new TextEncoder().encode(JSON.stringify(d));let b='';for(let i=0;i<u.length;i+=8192)b+=String.fromCharCode.apply(null,u.subarray(i,i+8192));
+ url=base+location.search+'#import='+encodeURIComponent(btoa(b))}
+ else if(location.hash)url+=location.hash}catch(e){}
+document.getElementById('go').href=url;
+setTimeout(()=>location.replace(url),4000)})();
+</script>
+</body></html>
